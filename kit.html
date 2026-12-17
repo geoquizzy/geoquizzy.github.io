@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoQuizzy Creator Kit</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+<style>
+ol li,ul li{margin:6px 0}
+.tag{display:inline-block;background:var(--teal);color:#0B2545;font-weight:700;border-radius:8px;padding:1px 8px;font-size:.8rem;margin-left:6px}
+pre{background:#0E1E38;border:1px solid #24497a;border-radius:12px;padding:14px 16px;white-space:pre-wrap;color:#E8F1FA;font-size:.92rem}
+.step{display:flex;gap:14px;align-items:flex-start}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--yellow);color:#0B2545;font-weight:800;display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+<main>
+<h1>GeoQuizzy Creator Kit</h1>
+<p class="lead">Thanks for following! 🌍 Here is how our daily quiz videos are made: no camera, no microphone, no editing app. Everything is free software plus an AI assistant that writes the code.</p>
+
+<div class="card">
+<h2 style="margin-top:0">The 30-second version</h2>
+<ol>
+<li>A Python script picks 4 questions (easy → hard) and writes them to a small file.</li>
+<li>A second script draws every frame (flags, maps, timer, answer buttons) and adds music, sound effects and an AI voice.</li>
+<li>FFmpeg turns the frames into a vertical video.</li>
+<li>A scheduler on a normal Windows PC runs it at night and uploads the videos through the official YouTube and Instagram APIs, five times a day.</li>
+</ol>
+<p>We did not write this code by hand: we described what we wanted to <a href="https://claude.ai">Claude</a> and built it step by step.</p>
+</div>
+
+<h2>Free tools we use</h2>
+<ul>
+<li><a href="https://www.python.org/">Python</a> with <a href="https://python-pillow.org/">Pillow</a> and <a href="https://numpy.org/">NumPy</a>: draws the frames and the sound.</li>
+<li><a href="https://ffmpeg.org/">FFmpeg</a>: makes the MP4 from the frames.</li>
+<li><a href="https://github.com/thewh1teagle/kokoro-onnx">Kokoro (kokoro-onnx)</a>: open text-to-speech voice that runs offline on a normal PC.<span class="tag">voice</span></li>
+<li><a href="https://openverse.org/">Openverse</a>: search for free sound effects and music (pick CC0 so you need no credit line).<span class="tag">sound</span></li>
+<li><a href="https://www.naturalearthdata.com/">Natural Earth</a>: free public-domain country shapes for the map and globe quizzes.<span class="tag">maps</span></li>
+<li><a href="https://commons.wikimedia.org/wiki/Category:SVG_flags_by_country">Wikimedia Commons flags</a>: national flags are public domain in most countries.<span class="tag">flags</span></li>
+<li>Windows Task Scheduler: runs the scripts at fixed times, so the channel posts while you sleep.</li>
+</ul>
+
+<h2>Uploading automatically</h2>
+<ul>
+<li><a href="https://developers.google.com/youtube/v3/guides/uploading_a_video">YouTube Data API: uploading a video</a></li>
+<li><a href="https://developers.facebook.com/docs/instagram-platform/content-publishing">Instagram API: publishing Reels</a></li>
+</ul>
+<p>Both are free. You create an app once, connect your own account and keep the access keys on your own PC (never share them).</p>
+
+<h2>Build your own with Claude: 5 prompts</h2>
+<div class="step"><div class="num">1</div><pre>Write a Python script that makes a 1080x1920 quiz video with Pillow and FFmpeg: a flag in the middle, 4 answer buttons, a 4-second countdown, then the right answer turns green. Make 4 questions from easy to hard.</pre></div>
+<div class="step"><div class="num">2</div><pre>Add background music and sound effects made with NumPy (tick for the timer, a ding for the answer). Keep the whole video under 30 seconds.</pre></div>
+<div class="step"><div class="num">3</div><pre>Add a narrator with kokoro-onnx that reads the first line, and burn in big captions that follow the voice.</pre></div>
+<div class="step"><div class="num">4</div><pre>Make a script that creates 5 new quizzes a day without repeating countries from the last 2 weeks, and keeps a history file.</pre></div>
+<div class="step"><div class="num">5</div><pre>Upload the videos to my YouTube channel with the YouTube Data API at set times, and explain step by step how to get the API key.</pre></div>
+
+<h2>Learn more</h2>
+<ul>
+<li><a href="https://docs.claude.com/en/docs/claude-code/overview">Claude Code</a>: Claude that works in your files and terminal</li>
+<li><a href="https://github.com/anthropics/skills">Claude Skills examples</a>: reusable instruction packs for Claude</li>
+<li><a href="https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview">How to write good prompts</a></li>
+</ul>
+
+<div class="card">
+<h2 style="margin-top:0">Tips that made the biggest difference for us</h2>
+<ul>
+<li>Start with the question in the first second: no intro, no logo animation.</li>
+<li>Go from easy to hard so people stay for the last one.</li>
+<li>Ask for a score in the comments ("3/4?") and answer every comment.</li>
+<li>Post every day at the same times and look at which formats get views, then make more of those.</li>
+</ul>
+</div>
+
+<p>Have fun, and send us your first video! 🙌 New GeoQuizzy quiz every day:
+<a href="https://www.instagram.com/geoquizzy/">Instagram</a> &middot; <a href="https://www.youtube.com/@GeoQuizzyDaily">YouTube</a></p>
+<footer>
+<a href="index.html">GeoQuizzy</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; Contact: <a href="mailto:geoquizzy9@gmail.com">geoquizzy9@gmail.com</a>
+</footer>
+</main>
+</body>
+</html>
